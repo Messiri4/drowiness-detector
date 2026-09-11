@@ -80,7 +80,7 @@ python3 test_alarm.py
 * `opencv-python`
 * `mediapipe`
 * `numpy`
-* `playsound` *(Consider using `pygame` or `simpleaudio` if issues occur on macOS)*
+* `winsound` on Windows, with `pygame` as the fallback for other platforms
 
 *All dependencies are listed in `requirements.txt`.*
 

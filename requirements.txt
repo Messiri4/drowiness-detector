@@ -5,7 +5,7 @@ opencv-python
 altair
 annotated-types
 anyio
-appnope
+appnope; sys_platform == "darwin"
 argon2-cffi
 argon2-cffi-bindings
 arrow
@@ -124,7 +124,6 @@ patsy
 pexpect
 pillow
 platformdirs
-playsound
 pluggy
 preshed
 prometheus_client
@@ -142,11 +141,11 @@ pydeck
 pygame
 Pygments
 pynput
-pyobjc-core
-pyobjc-framework-ApplicationServices
-pyobjc-framework-Cocoa
-pyobjc-framework-CoreText
-pyobjc-framework-Quartz
+pyobjc-core; sys_platform == "darwin"
+pyobjc-framework-ApplicationServices; sys_platform == "darwin"
+pyobjc-framework-Cocoa; sys_platform == "darwin"
+pyobjc-framework-CoreText; sys_platform == "darwin"
+pyobjc-framework-Quartz; sys_platform == "darwin"
 PyOpenGL
 pyparsing
 PyQt5
