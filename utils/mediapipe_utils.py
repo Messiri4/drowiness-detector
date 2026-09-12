@@ -1,30 +1,61 @@
-# Face mesh & landmark detection
-import mediapipe as mp
 import cv2
+import mediapipe as mp
+import os
 
-mp_face_mesh = mp.solutions.face_mesh
-mp_drawing = mp.solutions.drawing_utils
-mp_style = mp.solutions.drawing_styles
+
+BaseOptions = mp.tasks.BaseOptions
+FaceLandmarker = mp.tasks.vision.FaceLandmarker
+FaceLandmarkerOptions = mp.tasks.vision.FaceLandmarkerOptions
+VisionRunningMode = mp.tasks.vision.RunningMode
+
 
 def initialize_face_mesh():
-    return mp_face_mesh.FaceMesh(
-        max_num_faces=1,
-        refine_landmarks=True,
-        min_detection_confidence=0.5,
+    model_path = os.path.join(
+        os.path.dirname(os.path.dirname(__file__)),
+        "models",
+        "face_landmarker.task"
+    )
+    print("Model path:", model_path)
+    print("Model exists:", os.path.exists(model_path))
+
+    options = FaceLandmarkerOptions(
+        base_options=BaseOptions(model_asset_path=model_path),
+        running_mode=VisionRunningMode.IMAGE,
+        num_faces=1,
+        min_face_detection_confidence=0.5,
+        min_face_presence_confidence=0.5,
         min_tracking_confidence=0.5
     )
 
-def detect_face_landmarks(frame, face_mesh):
-    frame_rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-    results = face_mesh.process(frame_rgb)
-    return results, frame_rgb
+    return FaceLandmarker.create_from_options(options)
 
-def draw_landmarks(frame, landmarks):
-    for face_landmarks in landmarks:
-        mp_drawing.draw_landmarks(
-            image=frame,
-            landmark_list=face_landmarks,
-            connections=mp_face_mesh.FACEMESH_TESSELATION,
-            landmark_drawing_spec=None,
-            connection_drawing_spec=mp_style.get_default_face_mesh_tesselation_style()
-        )
+
+def detect_face_landmarks(frame, face_landmarker):
+    frame_rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+
+    mp_image = mp.Image(
+        image_format=mp.ImageFormat.SRGB,
+        data=frame_rgb
+    )
+
+    result = face_landmarker.detect(mp_image)
+
+    return result, frame_rgb
+
+
+def draw_landmarks(frame, face_landmarks):
+    height, width, _ = frame.shape
+
+    # Draw individual landmark points for now.
+    for face in face_landmarks:
+        for landmark in face:
+            x = int(landmark.x * width)
+            y = int(landmark.y * height)
+
+            cv2.circle(
+                frame,
+                (x, y),
+                1,
+                (0, 255, 0),
+                -1
+            )

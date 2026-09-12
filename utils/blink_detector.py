@@ -17,11 +17,11 @@ class BlinkDetector:
     def extract_eye_landmarks(self, face_landmarks, image_shape):
         h, w, _ = image_shape
         left_eye = np.array([
-            [face_landmarks.landmark[i].x * w, face_landmarks.landmark[i].y * h]
+            [face_landmarks[i].x * w, face_landmarks[i].y * h]
             for i in LEFT_EYE_LANDMARKS
         ])
         right_eye = np.array([
-            [face_landmarks.landmark[i].x * w, face_landmarks.landmark[i].y * h]
+            [face_landmarks[i].x * w, face_landmarks[i].y * h]
             for i in RIGHT_EYE_LANDMARKS
         ])
         return left_eye, right_eye
