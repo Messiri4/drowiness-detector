@@ -109,9 +109,4 @@ python3 test_alarm.py
 AI Developer & Researcher
 [GitHub Profile](https://github.com/Messiri4)
 
----
-
-## 📜 License
-
-This project is licensed under the MIT License.
 
